@@ -1,0 +1,13 @@
+"use client"
+
+import { useEffect } from "react"
+
+export function NotificationProvider() {
+  useEffect(() => {
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission()
+    }
+  }, [])
+
+  return null
+}
